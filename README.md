@@ -4,7 +4,6 @@
 
 **Semantic MCP server — hybrid vector + keyword retrieval for AI coding agents**
 
-[![npm version](https://img.shields.io/npm/v/@cukeric/contextlens-turbo?style=flat-square&color=7C3AED)](https://www.npmjs.com/package/@cukeric/contextlens-turbo)
 [![Node.js 20+](https://img.shields.io/badge/node-20%2B-brightgreen?style=flat-square)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![MCP Compatible](https://img.shields.io/badge/MCP-compatible-purple?style=flat-square)](https://modelcontextprotocol.io)
@@ -117,7 +116,7 @@ flowchart LR
     subgraph pq["Stage 1 — PolarQuant"]
         direction TB
         pq1["Recursive polar\ndecomposition"]
-        pq2["3-bit angle\nquantization\n16 bins · ±π/16 error"]
+        pq2["4-bit angle\nquantization\n16 bins · ±π/16 error"]
         pq3["200 bytes"]
         pq1 --> pq2 --> pq3
     end
@@ -246,43 +245,14 @@ search("error boundary handling")
 
 ## Installation
 
-### Option 1 — npx (Zero install, recommended)
-
-```json
-{
-  "mcpServers": {
-    "contextlens-turbo": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@cukeric/contextlens-turbo"]
-    }
-  }
-}
-```
-
-### Option 2 — Global install
+### Build it from source
 
 ```bash
-npm install -g @cukeric/contextlens-turbo
+git clone https://github.com/cukeric/contextlense-turbo.git
+cd contextlense-turbo && npm ci && npm run build
 ```
 
-```json
-{
-  "mcpServers": {
-    "contextlens-turbo": {
-      "type": "stdio",
-      "command": "contextlens-turbo"
-    }
-  }
-}
-```
-
-### Option 3 — Local dev
-
-```bash
-git clone git@github.com:cukeric/contextlense-turbo.git
-cd contextlense-turbo && npm install && npm run build
-```
+Then point your MCP client at the built file:
 
 ```json
 {
@@ -290,7 +260,7 @@ cd contextlense-turbo && npm install && npm run build
     "contextlens-turbo": {
       "type": "stdio",
       "command": "node",
-      "args": ["/path/to/contextlens-turbo/dist/index.js"]
+      "args": ["/path/to/contextlense-turbo/dist/index.js"]
     }
   }
 }
@@ -318,8 +288,8 @@ Add to `~/.gemini/settings.json`:
 {
   "mcpServers": {
     "contextlens-turbo": {
-      "command": "npx",
-      "args": ["-y", "@cukeric/contextlens-turbo"]
+      "command": "node",
+      "args": ["/path/to/contextlense-turbo/dist/index.js"]
     }
   }
 }
@@ -336,8 +306,8 @@ Add to VS Code `settings.json`:
 {
   "github.copilot.chat.experimental.mcpServers": {
     "contextlens-turbo": {
-      "command": "npx",
-      "args": ["-y", "@cukeric/contextlens-turbo"]
+      "command": "node",
+      "args": ["/path/to/contextlense-turbo/dist/index.js"]
     }
   }
 }
@@ -401,3 +371,5 @@ Both produce identical MCP tool schemas — swap between them without changing y
 ## License
 
 MIT — Copyright (c) 2026 [Davor Cukeric](https://davor.cukeric.com) · [github.com/cukeric](https://github.com/cukeric)
+
+The bundled tree-sitter grammars belong to their own authors: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
